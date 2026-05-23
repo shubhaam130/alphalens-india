@@ -1,0 +1,393 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@layer base {
+  :root {
+    --al-bg: #0d0d1f;
+    --al-card: #13132e;
+    --al-panel: #1a1a3d;
+    --al-border: rgba(255,255,255,0.08);
+    --al-border-strong: rgba(255,255,255,0.16);
+    --al-fg: #f0f0ff;
+    --al-fg-soft: #9999bb;
+    --al-fg-muted: #666688;
+    --al-bullish: #1D9E75;
+    --al-bearish: #D85A30;
+    --al-neutral: #888780;
+    --al-purple: #534AB7;
+    --al-accent: #5DCAA5;
+  }
+  .light {
+    --al-bg: #f5f6fa;
+    --al-card: #ffffff;
+    --al-panel: #eeeef8;
+    --al-border: rgba(0,0,0,0.08);
+    --al-border-strong: rgba(0,0,0,0.16);
+    --al-fg: #0d0d2a;
+    --al-fg-soft: #444466;
+    --al-fg-muted: #888899;
+    --al-bullish: #158a60;
+    --al-bearish: #c04a22;
+    --al-neutral: #666660;
+    --al-purple: #3d35a0;
+  }
+  html, body, #root { min-height: 100vh; }
+  body {
+    background-color: var(--al-bg);
+    color: var(--al-fg);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+/* Cards */
+.al-card {
+  background-color: var(--al-card);
+  border: 1px solid var(--al-border);
+  border-radius: 12px;
+}
+.al-glass {
+  background-color: color-mix(in srgb, var(--al-card) 80%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--al-border);
+}
+
+/* Ticker marquee */
+@keyframes al-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.al-marquee-track {
+  display: flex;
+  animation: al-marquee 80s linear infinite;
+  white-space: nowrap;
+}
+.al-marquee-track:hover { animation-play-state: paused; }
+
+/* Skeleton */
+@keyframes al-pulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.7; }
+}
+.al-skeleton {
+  background: var(--al-panel);
+  animation: al-pulse 1.5s ease-in-out infinite;
+  border-radius: 10px;
+}
+
+/* Aurora backgrounds */
+.al-aurora-1 {
+  position: fixed; pointer-events: none; z-index: 0;
+  top: -20%; right: -10%; width: 55vw; height: 55vw;
+  background: radial-gradient(circle, rgba(29,158,117,0.14) 0%, transparent 65%);
+  filter: blur(50px);
+}
+.al-aurora-2 {
+  position: fixed; pointer-events: none; z-index: 0;
+  bottom: -15%; left: -10%; width: 45vw; height: 45vw;
+  background: radial-gradient(circle, rgba(216,90,48,0.10) 0%, transparent 65%);
+  filter: blur(60px);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--al-panel); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--al-border-strong); }
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   PREMIUM ANIMATIONS FOR TOP 1% QUALITY
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* Smooth fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Slide in from bottom */
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scale in with bounce */
+@keyframes scaleInBounce {
+  0% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Pulse effect */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.02); }
+}
+
+/* Glow effect */
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(29,158,117,0.3); }
+  50% { box-shadow: 0 0 20px rgba(29,158,117,0.6); }
+}
+
+/* Shimmer loading effect */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* Float effect */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Premium Spring Physics Animations */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Smooth pulse for emphasis */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(93, 202, 165, 0.7); }
+  50% { box-shadow: 0 0 0 8px rgba(93, 202, 165, 0); }
+}
+
+/* Sentiment bar animation with spring */
+@keyframes bar-grow {
+  from { 
+    transform: scaleX(0); 
+    opacity: 0; 
+  }
+  to { 
+    transform: scaleX(1); 
+    opacity: 1; 
+  }
+}
+.bar-animate { 
+  animation: bar-grow 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transform-origin: left;
+}
+
+/* Enhanced count-up entrance */
+@keyframes count-up {
+  from { 
+    opacity: 0; 
+    transform: translateY(12px) scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
+}
+.count-anim { 
+  animation: count-up 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Card entrance with spring effect */
+@keyframes cardEntrance {
+  0% { 
+    opacity: 0; 
+    transform: translateY(20px) scale(0.95); 
+  }
+  70% { 
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
+}
+
+/* Smooth fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Slide from left */
+@keyframes slideInLeft {
+  from { 
+    opacity: 0; 
+    transform: translateX(-20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+/* Slide from top */
+@keyframes slideInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Scale with bounce */
+@keyframes scaleInBounce {
+  0% { 
+    opacity: 0; 
+    transform: scale(0.8); 
+  }
+  50% { 
+    transform: scale(1.05); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+/* Float animation (gentle up/down) */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Glow effect */
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 5px rgba(93, 202, 165, 0), 0 0 10px rgba(93, 202, 165, 0); }
+  50% { text-shadow: 0 0 10px rgba(93, 202, 165, 0.8), 0 0 20px rgba(93, 202, 165, 0.4); }
+}
+
+/* Shimmer for loading */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* Rotate entrance */
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-10deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+/* Apply animations to common elements */
+.al-card {
+  animation: cardEntrance 0.5s ease-out forwards;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.al-card:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Button animations with premium feel */
+button {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Ripple effect on button click */
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Input animations */
+input, textarea {
+  transition: all 0.3s ease;
+  border-color: var(--al-border);
+}
+
+input:focus, textarea:focus {
+  border-color: var(--al-bullish);
+  box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Loading skeleton animation */
+.al-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--al-panel) 0%,
+    var(--al-border) 50%,
+    var(--al-panel) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Text selection premium styling */
+::selection {
+  background-color: var(--al-bullish);
+  color: var(--al-bg);
+}
+
+/* Scrollbar enhancement */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--al-panel);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--al-border-strong);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--al-bullish);
+}
+
+/* Smooth page transitions */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid var(--al-bullish);
+  outline-offset: 2px;
+  border-radius: 4px;}
