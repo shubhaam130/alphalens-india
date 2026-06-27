@@ -1,5 +1,7 @@
 from fastapi import FastAPI, APIRouter, Query, HTTPException
 from starlette.middleware.cors import CORSMiddleware
+from starlette.staticfiles import StaticFiles
+from starlette.responses import FileResponse
 from pydantic import BaseModel, validator
 from typing import List, Optional
 import os, random, math, logging
@@ -16,6 +18,21 @@ app = FastAPI(
 api_router = APIRouter(prefix="/api")
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+# Serve static files from frontend build (production)
+BUILD_DIR = Path("/app/build")
+if BUILD_DIR.exists():
+    app.mount("/static", StaticFiles(directory=BUILD_DIR / "static"), name="static")
+    
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        # Serve index.html for all non-API routes (SPA fallback)
+        if full_path.startswith("api/"):
+            raise HTTPException(404, "Not found")
+        index_file = BUILD_DIR / "index.html"
+        if index_file.exists():
+            return FileResponse(index_file)
+        raise HTTPException(404, "Frontend not built")
 
 # ─── Stock universe ───────────────────────────────────────────────────────────
 STOCKS = [

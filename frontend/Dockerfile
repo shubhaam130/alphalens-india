@@ -1,10 +1,20 @@
-FROM node:18-alpine
+FROM node:18-alpine AS builder
+
 WORKDIR /app
+
 COPY frontend/package*.json ./
 RUN npm ci
-COPY frontend/src ./src
-COPY frontend/public ./public
-COPY frontend/*.config.js ./
-COPY frontend/*.json ./
+
+COPY frontend/ .
+RUN npm run build
+
+FROM node:18-alpine AS runner
+WORKDIR /app
+
+COPY --from=builder /app/build ./build
+
+RUN npm install -g serve
+
 EXPOSE 3000
-CMD ["npm", "start"]
+
+CMD ["serve", "-s", "build", "-l", "3000"]
